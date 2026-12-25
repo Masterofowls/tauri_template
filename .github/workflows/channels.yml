@@ -1,0 +1,39 @@
+name: Channels
+
+# GitHub has a fixed address only for the newest stable release. This keeps one
+# for test versions: the release "beta" holds a copy of the newest latest.json.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+concurrency: channels
+
+jobs:
+  beta:
+    if: github.event.release.tag_name != 'beta'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - name: Copy latest.json if it is newer
+        run: |
+          gh release download "$TAG" --pattern latest.json --dir new
+          if gh release view beta > /dev/null 2>&1; then
+            gh release download beta --pattern latest.json --dir old || true
+          else
+            gh release create beta --prerelease --title 'Test versions' \
+              --notes 'The program looks here for test versions. Do not delete.'
+          fi
+          new=$(jq -r .version new/latest.json)
+          old=$(jq -r .version old/latest.json 2> /dev/null || echo 0.0.0)
+          if [[ $(printf '%s\n' "$old" "$new" | sort -V | tail -n 1) != "$new" ]]; then
+            echo "$new is older than $old, nothing to do"
+            exit 0
+          fi
+          gh release upload beta new/latest.json --clobber

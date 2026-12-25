@@ -1,0 +1,10 @@
+{
+  "tray.open": "Open",
+  "tray.quit": "Quit",
+  "edit.cut": "Cut",
+  "edit.copy": "Copy",
+  "edit.paste": "Paste",
+  "edit.selectAll": "Select all",
+  "update.available": "Version {version} is available",
+  "update.open": "Open the settings to install it."
+}

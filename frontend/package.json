@@ -1,0 +1,16 @@
+{
+  "name": "frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@desktop/ui": "*",
+    "@tauri-apps/plugin-dialog": "^2",
+    "lucide-react": "^1.96.0",
+    "preact": "^11.3.0"
+  }
+}

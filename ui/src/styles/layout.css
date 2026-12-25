@@ -1,0 +1,264 @@
+/* --- Window with navigation -------------------------------------------------- */
+
+.nd-app {
+  display: grid;
+  grid-template-columns: var(--nav-width) minmax(0, 1fr);
+  height: 100%;
+}
+
+.nd-skip {
+  position: absolute;
+  z-index: 2;
+  inset: var(--space-2) auto auto var(--space-2);
+}
+.nd-skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.nd-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  overflow-y: auto;
+}
+.nd-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: max(36px, var(--touch));
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  white-space: nowrap;
+}
+.nd-nav-item:hover {
+  background: var(--subtle-hover);
+}
+.nd-nav-item[aria-current='page'] {
+  background: var(--subtle-selected);
+}
+.nd-nav-item[data-last] {
+  margin-block-start: auto;
+}
+:root[data-style='fluent'] .nd-nav-item[aria-current='page']::before {
+  position: absolute;
+  inset-block: calc(50% - 8px);
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  content: '';
+}
+:root[data-style='breeze'] .nd-nav-item[aria-current='page'] {
+  border-color: var(--accent);
+}
+
+/* --- Page --------------------------------------------------------------------- */
+
+.nd-page {
+  min-width: 0;
+  overflow-y: auto;
+  border-inline-start: 1px solid var(--page-border);
+  background: var(--page);
+}
+.nd-page:focus-visible {
+  outline-offset: -2px;
+}
+/* WinUI lays the page on the window as a sheet with one round corner. */
+:root[data-style='fluent'] .nd-page {
+  border-block-start: 1px solid var(--page-border);
+  border-start-start-radius: var(--radius-surface);
+}
+.nd-page-content {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 1000px;
+  padding: var(--space-6) var(--space-8) var(--space-8);
+}
+:root[data-style='adwaita'] .nd-page-content {
+  max-width: 640px;
+  margin-inline: auto;
+}
+.nd-title {
+  font: var(--title-weight) var(--title-size) / var(--title-line) var(--font-title);
+  text-wrap: balance;
+}
+
+/* --- Group of rows ------------------------------------------------------------- */
+
+.nd-group {
+  min-width: 0;
+}
+.nd-group-title {
+  margin-block-end: var(--space-2);
+  font-size: inherit;
+  font-weight: var(--group-weight);
+  line-height: inherit;
+}
+.nd-rows {
+  display: grid;
+  gap: var(--row-gap);
+}
+.nd-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  min-height: var(--row-height);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-group);
+  background: var(--surface);
+}
+.nd-row-text {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.nd-row-detail {
+  color: var(--text-quiet);
+  overflow-wrap: anywhere;
+}
+:root[data-style='fluent'] .nd-row-detail {
+  font-size: 12px;
+  line-height: 16px;
+}
+.nd-row-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.nd-row > .nd-progress {
+  flex-basis: 100%;
+}
+
+/* KDE and GNOME join the rows of a group into one box. */
+:root:is([data-style='breeze'], [data-style='adwaita']) .nd-rows {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-group);
+  background: var(--surface);
+  overflow: clip;
+}
+:root:is([data-style='breeze'], [data-style='adwaita']) .nd-row {
+  border: 0;
+  border-radius: 0;
+}
+:root:is([data-style='breeze'], [data-style='adwaita']) .nd-row + .nd-row {
+  border-block-start: 1px solid var(--line);
+}
+
+/* --- Messages and states --------------------------------------------------------- */
+
+.nd-message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-group);
+  background: var(--info-surface);
+}
+.nd-message-text {
+  flex: 1 1 200px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.nd-message[data-kind='good'] {
+  background: var(--good-surface);
+}
+.nd-message[data-kind='good'] .nd-icon {
+  color: var(--good);
+}
+.nd-message[data-kind='warning'] {
+  background: var(--warning-surface);
+}
+.nd-message[data-kind='warning'] .nd-icon {
+  color: var(--warning);
+}
+.nd-message[data-kind='bad'] {
+  background: var(--bad-surface);
+}
+.nd-message[data-kind='bad'] .nd-icon {
+  color: var(--bad);
+}
+
+.nd-placeholder {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+}
+.nd-placeholder p {
+  max-width: 44ch;
+}
+
+.nd-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-2);
+}
+.nd-form > .nd-label {
+  flex: 1 1 200px;
+}
+.nd-label {
+  display: grid;
+  gap: var(--space-1);
+}
+
+/* --- Dialog ----------------------------------------------------------------------- */
+
+.nd-dialog {
+  width: min(420px, calc(100vw - 32px));
+  padding: var(--space-6);
+  border: 1px solid var(--page-border);
+  border-radius: max(8px, var(--radius-group));
+  background: var(--popup);
+  color: inherit;
+  box-shadow: var(--shadow);
+}
+.nd-dialog::backdrop {
+  background: rgb(0 0 0 / 30%);
+}
+.nd-dialog-title {
+  margin-block-end: var(--space-3);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.nd-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-block-start: var(--space-6);
+}
+
+/* --- Narrow window: only the icons of the navigation -------------------------------- */
+
+@media (max-width: 719px) {
+  .nd-app {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+  .nd-nav-item {
+    justify-content: center;
+    padding: 0;
+  }
+  .nd-nav-item > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .nd-page-content {
+    padding: var(--space-4);
+  }
+}

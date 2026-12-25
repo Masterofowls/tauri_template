@@ -1,0 +1,10 @@
+{
+  "tray.open": "Открыть",
+  "tray.quit": "Выйти",
+  "edit.cut": "Вырезать",
+  "edit.copy": "Копировать",
+  "edit.paste": "Вставить",
+  "edit.selectAll": "Выделить всё",
+  "update.available": "Доступна версия {version}",
+  "update.open": "Установите её в настройках."
+}

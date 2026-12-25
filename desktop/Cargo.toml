@@ -1,0 +1,139 @@
+[package]
+name = "desktop"
+version = "0.1.0"
+description = "Desktop shell for any frontend and any backend"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[lib]
+name = "desktop_lib"
+# A library next to the program lets the tests use the same code.
+crate-type = ["rlib"]
+
+[[bin]]
+name = "desktop"
+path = "src/main.rs"
+
+# scripts/config.mjs turns the list `features` in app.toml into these features.
+# A plugin that is not listed there is not compiled.
+[features]
+default = []
+tray = ["tauri/tray-icon"]
+autostart = ["dep:tauri-plugin-autostart"]
+global-shortcut = ["dep:tauri-plugin-global-shortcut"]
+notification = ["dep:tauri-plugin-notification"]
+updater = ["dep:tauri-plugin-updater"]
+fs = ["dep:tauri-plugin-fs"]
+dialog = ["dep:tauri-plugin-dialog"]
+process = ["dep:tauri-plugin-process"]
+os = ["dep:tauri-plugin-os"]
+clipboard = ["dep:tauri-plugin-clipboard-manager"]
+deep-link = ["dep:tauri-plugin-deep-link", "tauri-plugin-single-instance/deep-link"]
+cli = ["dep:tauri-plugin-cli"]
+http = ["dep:tauri-plugin-http"]
+websocket = ["dep:tauri-plugin-websocket"]
+upload = ["dep:tauri-plugin-upload"]
+sql = ["dep:tauri-plugin-sql"]
+stronghold = ["dep:tauri-plugin-stronghold"]
+shell = ["dep:tauri-plugin-shell"]
+localhost = ["dep:tauri-plugin-localhost"]
+network = ["dep:tauri-plugin-network"]
+# Not plugins: a protocol of Tauri that reads files in parts, and a library.
+files = ["tauri/protocol-asset"]
+drag-out = ["dep:drag"]
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+anyhow = "1"
+getrandom = "0.4"
+log = "0.4"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "stream"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2.13", features = [] }
+tauri-plugin-log = "2.10"
+tauri-plugin-opener = "2.7"
+tauri-plugin-single-instance = "2.5"
+tauri-plugin-store = "2.5"
+tauri-plugin-window-state = "2.5"
+sys-locale = "0.3"
+drag = { version = "2.2", optional = true }
+tokio = { version = "1", features = ["time"] }
+toml = "1"
+
+tauri-plugin-autostart = { version = "2.7", optional = true }
+tauri-plugin-cli = { version = "2.5", optional = true }
+tauri-plugin-clipboard-manager = { version = "2.5", optional = true }
+tauri-plugin-deep-link = { version = "2.6", optional = true }
+tauri-plugin-dialog = { version = "2.9", optional = true }
+tauri-plugin-fs = { version = "2.8", optional = true }
+tauri-plugin-global-shortcut = { version = "2.4", optional = true }
+tauri-plugin-http = { version = "2.10", optional = true }
+tauri-plugin-localhost = { version = "2.4", optional = true }
+tauri-plugin-network = { version = "2.0", optional = true }
+tauri-plugin-notification = { version = "2.8", optional = true }
+tauri-plugin-os = { version = "2.4", optional = true }
+tauri-plugin-process = { version = "2.4", optional = true }
+tauri-plugin-shell = { version = "2.6", optional = true }
+tauri-plugin-sql = { version = "2.7", optional = true, features = ["sqlite"] }
+tauri-plugin-stronghold = { version = "2.4", optional = true }
+tauri-plugin-updater = { version = "2.14", optional = true }
+tauri-plugin-upload = { version = "2.5", optional = true }
+tauri-plugin-websocket = { version = "2.5", optional = true }
+
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39"
+windows = { version = "0.62", features = [
+    "Data_Xml_Dom",
+    "Foundation_Collections",
+    "UI_Notifications",
+    "Win32_Foundation",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+    "Win32_Storage_EnhancedStorage",
+    "Win32_System_Com",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_Shell_PropertiesSystem",
+] }
+windows-core = "0.62"
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_JobObjects",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_WindowsAndMessaging",
+    "Wdk_System_SystemServices",
+] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = { version = "5", default-features = false, features = ["blocking-api", "tokio"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints.clippy]
+dbg_macro = "deny"
+print_stdout = "deny"
+todo = "deny"
+
+[profile.dev.package."*"]
+debug = false
+
+# The docs warn that key derivation is unusably slow without optimization.
+[profile.dev.package.scrypt]
+opt-level = 3
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

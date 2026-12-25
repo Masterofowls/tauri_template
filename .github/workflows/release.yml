@@ -1,0 +1,70 @@
+name: Release
+
+# The tag v1.2.3 makes a draft release, beta-v1.2.3 a draft of a test version.
+# Installed copies see it once you publish it.
+on:
+  push:
+    tags: ['v*', 'beta-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Compare the tag with app.toml
+        run: |
+          version=$(node -p "require('smol-toml').parse(fs.readFileSync('app.toml', 'utf8')).app.version")
+          if [[ ${GITHUB_REF_NAME#beta-} != "v$version" ]]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, but app.toml has version $version"
+            exit 1
+          fi
+      - name: Check the signing key
+        run: node scripts/check-key.mjs
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+
+  build:
+    needs: prepare
+    uses: ./.github/workflows/build.yml
+    with:
+      signed: true
+    secrets: inherit
+
+  draft:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: packages-*
+          path: release
+          merge-multiple: true
+      - name: Create a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/manifest.mjs release \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME"
+          rm release/*.sig
+          options=(--draft --verify-tag --generate-notes)
+          if [[ $GITHUB_REF_NAME == beta-* ]]; then options+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" release/* "${options[@]}"

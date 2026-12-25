@@ -1,0 +1,133 @@
+name: Build
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      signed:
+        description: Sign the packages so that installed copies accept them as updates
+        type: boolean
+        default: false
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Ubuntu 22.04 is the oldest one: packages need its glibc or a newer one.
+        include:
+          - { os: windows-2025, name: windows-x64 }
+          - { os: ubuntu-22.04, name: linux-x64 }
+          # WiX makes no MSI for ARM.
+          - { os: windows-11-arm, name: windows-arm64, options: '-- --bundles nsis' }
+          - { os: ubuntu-22.04-arm, name: linux-arm64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: desktop
+          # A cache saved for a tag is not visible to the next tag, one from main is.
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Install libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y libwebkit2gtk-4.1-dev build-essential \
+            file libssl-dev libxdo-dev libayatana-appindicator3-dev librsvg2-dev
+      # Install here what your backend needs, for example Python, Go, or Java.
+      # `backend.build` from app.toml runs by itself.
+      - run: npm ci
+      - name: Check the page
+        run: |
+          npx prettier --check .
+          npm run typecheck
+          npx oxlint --deny-warnings
+          npm run coverage
+      - name: Check the desktop part
+        working-directory: desktop
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets --all-features -- -D warnings
+          cargo test --locked --all-features
+      - name: Build the packages
+        run: npm run build ${{ matrix.options }}
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ inputs.signed && secrets.TAURI_SIGNING_PRIVATE_KEY || '' }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ inputs.signed && secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || '' }}
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+      - name: Compare sizes with the limits in app.toml
+        run: npm run size
+      - name: Collect the packages
+        run: |
+          mkdir out
+          find desktop/target/release/bundle -type f \( -name '*-setup.exe*' -o -name '*.msi*' \
+            -o -name '*.deb*' -o -name '*.rpm*' -o -name '*.AppImage*' \) -exec cp {} out/ \;
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages-${{ matrix.name }}
+          path: out
+          if-no-files-found: error
+
+  smoke-linux:
+    needs: build
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+        package: [deb, AppImage]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages-linux-x64
+          path: packages
+      # An AppImage takes the graphics libraries from the system. Desktops have
+      # them, the runner does not.
+      - run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y xvfb dbus openbox wmctrl imagemagick \
+            libegl1 libgles2 libgl1 libgbm1
+      - name: Install
+        run: |
+          if [[ '${{ matrix.package }}' == deb ]]; then
+            sudo apt-get install -y ./packages/*.deb
+            app=$(dpkg-deb -c packages/*.deb | grep -oE '/usr/bin/[^/]+$' | head -n 1)
+          else
+            chmod +x packages/*.AppImage
+            app=$(realpath packages/*.AppImage)
+          fi
+          echo "APP=$app" >> "$GITHUB_ENV"
+      - name: Start and close the program
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+        run: >-
+          dbus-run-session -- xvfb-run -a -s '-screen 0 1360x860x24'
+          bash .github/scripts/smoke-linux.sh "$APP" window.png
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: window-${{ matrix.os }}-${{ matrix.package }}
+          path: window.png
+          if-no-files-found: ignore

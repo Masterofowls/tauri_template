@@ -1,0 +1,81 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* A program does not select its labels, drag its pictures, or bounce. */
+body {
+  background: var(--window);
+  color: var(--text);
+  font: var(--font-size) / var(--line-height) var(--font);
+  cursor: default;
+  user-select: none;
+  overscroll-behavior: none;
+}
+
+.nd-selectable {
+  user-select: text;
+  cursor: text;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+  cursor: default;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+/* On Windows the shell asks for the bars of Windows 11, and WebKitGTK draws the
+   ones of GTK. This is only for the Linux styles in Chromium. */
+@supports not (-webkit-hyphens: none) {
+  :root:is([data-style='breeze'], [data-style='adwaita']) * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--text) 45%, transparent) transparent;
+  }
+}
+
+.nd-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

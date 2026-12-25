@@ -1,0 +1,30 @@
+/* Styles of this product. The look of the system is in @desktop/ui. */
+#root {
+  height: 100%;
+}
+
+.about {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-6);
+  background: var(--page);
+  text-align: center;
+}
+.about-version {
+  color: var(--text-quiet);
+}
+.about-close {
+  margin-block-start: var(--space-4);
+}
+
+.update {
+  padding: var(--space-4) var(--space-4) 0;
+}
+
+.files-hint {
+  padding: var(--space-3) var(--space-4);
+  color: var(--text-quiet);
+}

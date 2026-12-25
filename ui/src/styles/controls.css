@@ -1,0 +1,265 @@
+.nd-button,
+.nd-select,
+.nd-field {
+  min-height: var(--touch);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--control);
+  color: var(--text);
+  font: inherit;
+}
+
+/* --- Button --------------------------------------------------------------- */
+
+.nd-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  border-block-end-color: var(--control-edge);
+  font-weight: var(--button-weight);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background var(--fast) ease-out;
+}
+.nd-button:hover {
+  background: var(--control-hover);
+}
+.nd-button:active {
+  background: var(--control-active);
+}
+.nd-button:disabled {
+  color: var(--text-disabled);
+  background: var(--control);
+}
+.nd-button[data-kind='primary'] {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.nd-button[data-kind='primary']:hover {
+  background: color-mix(in srgb, var(--accent) 90%, var(--page));
+}
+.nd-button[data-kind='primary']:active {
+  background: color-mix(in srgb, var(--accent) 80%, var(--page));
+}
+.nd-button[data-kind='primary']:disabled {
+  background: var(--control-active);
+  color: var(--text-disabled);
+}
+.nd-button[data-kind='plain'] {
+  border-color: transparent;
+  background: transparent;
+}
+.nd-button[data-kind='plain']:hover {
+  background: var(--subtle-hover);
+}
+.nd-button[data-icon-only] {
+  width: var(--touch);
+  padding: 0;
+}
+/* Breeze marks the control under the pointer with its border. */
+:root[data-style='breeze'] :is(.nd-button, .nd-select, .nd-field):hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+/* --- Text field ------------------------------------------------------------ */
+
+.nd-field {
+  width: 100%;
+  padding: 0 var(--space-3);
+  background: var(--surface);
+  border-block-end-color: var(--field-edge);
+  user-select: text;
+  cursor: text;
+}
+.nd-field::placeholder {
+  color: var(--text-quiet);
+  opacity: 1;
+}
+.nd-field:focus-visible {
+  outline: none;
+  border-block-end-color: var(--accent);
+  box-shadow: inset 0 -1px 0 var(--accent);
+}
+:root:is([data-style='breeze'], [data-style='adwaita']) .nd-field {
+  border-color: var(--field-edge);
+}
+:root:is([data-style='breeze'], [data-style='adwaita']) .nd-field:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.nd-field[aria-invalid='true'] {
+  border-color: var(--bad);
+}
+.nd-error {
+  color: var(--bad);
+}
+
+/* --- Select ----------------------------------------------------------------
+   Chromium can draw the list with this style sheet. WebKitGTK opens the list
+   of GTK, which already belongs to the system. */
+
+.nd-select {
+  min-width: 140px;
+  padding: 0 var(--space-3);
+  border-block-end-color: var(--control-edge);
+}
+.nd-select:hover {
+  background: var(--control-hover);
+}
+
+@supports (appearance: base-select) {
+  .nd-select,
+  .nd-select::picker(select) {
+    appearance: base-select;
+  }
+  .nd-select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .nd-select::picker-icon {
+    width: 7px;
+    height: 7px;
+    margin: -4px 2px 0 0;
+    border: solid var(--text-quiet);
+    border-width: 0 1.5px 1.5px 0;
+    content: '';
+    rotate: 45deg;
+  }
+  .nd-select::picker(select) {
+    margin-block: 2px;
+    padding: var(--space-1);
+    border: 1px solid var(--page-border);
+    border-radius: 8px;
+    background: var(--popup);
+    box-shadow: var(--shadow);
+  }
+  .nd-select option {
+    position: relative;
+    min-height: var(--touch);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-control);
+    color: var(--text);
+  }
+  .nd-select option::checkmark {
+    content: '';
+    position: absolute;
+    inset: 25% auto 25% 0;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  .nd-select option:is(:hover, :focus-visible) {
+    background: var(--subtle-hover);
+    outline: none;
+  }
+  .nd-select option:checked {
+    background: var(--subtle-selected);
+  }
+}
+
+/* --- Switch ---------------------------------------------------------------- */
+
+.nd-switch {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: var(--switch-width);
+  height: var(--switch-height);
+  margin: 0;
+  border: 1px solid var(--field-edge);
+  border-radius: 999px;
+  background: var(--surface);
+  transition: background var(--fast) ease-out;
+}
+/* The area for the pointer is larger than the picture. */
+.nd-switch::before {
+  position: absolute;
+  inset: calc((var(--switch-height) - var(--touch)) / 2) 0;
+  content: '';
+}
+.nd-switch::after {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc((var(--switch-height) - var(--switch-thumb)) / 2 - 1px);
+  width: var(--switch-thumb);
+  height: var(--switch-thumb);
+  border-radius: 50%;
+  background: var(--text-quiet);
+  content: '';
+  translate: 0 -50%;
+  transition: translate var(--fast) ease-out;
+}
+.nd-switch:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.nd-switch:checked::after {
+  background: var(--on-accent);
+  translate: calc(var(--switch-width) - var(--switch-height)) -50%;
+}
+.nd-switch:disabled {
+  opacity: 0.45;
+}
+:root[data-style='adwaita'] .nd-switch:not(:checked) {
+  border-color: transparent;
+  background: var(--control-active);
+}
+:root[data-style='adwaita'] .nd-switch:not(:checked)::after {
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgb(0 0 6 / 30%);
+}
+:root[data-style='breeze'] .nd-switch::after {
+  border: 1px solid var(--field-edge);
+  background: var(--control);
+}
+
+/* --- Progress --------------------------------------------------------------- */
+
+.nd-progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--subtle-selected);
+  overflow: hidden;
+}
+.nd-progress::-webkit-progress-bar {
+  background: transparent;
+}
+.nd-progress::-webkit-progress-value {
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.nd-spinner {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 3px solid transparent;
+  border-block-start-color: var(--accent);
+  border-inline-end-color: var(--accent);
+  border-radius: 50%;
+  animation: nd-turn 0.9s linear infinite;
+}
+@keyframes nd-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nd-spinner {
+    animation-duration: 4s;
+  }
+}
+
+.nd-icon {
+  flex: none;
+  stroke-width: var(--icon-stroke);
+}

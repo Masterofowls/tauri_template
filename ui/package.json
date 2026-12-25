@@ -1,0 +1,20 @@
+{
+  "name": "@desktop/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./desktop": "./src/desktop.ts",
+    "./native.css": "./src/styles/native.css"
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "dependencies": {
+    "lucide-react": "^1.96.0"
+  }
+}

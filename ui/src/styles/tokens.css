@@ -1,0 +1,297 @@
+/* Values follow the public design documents of each system:
+   Fluent 2 / WinUI, Breeze (KDE), and libadwaita (GNOME). */
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --touch: 32px;
+  --fast: 120ms;
+  --slow: 200ms;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --touch: 44px;
+  }
+}
+
+/* --- Fluent -------------------------------------------------------------- */
+
+:root,
+:root[data-style='fluent'] {
+  --font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --font-title: 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --font-size: 14px;
+  --line-height: 20px;
+  --title-size: 28px;
+  --title-line: 36px;
+  --title-weight: 600;
+  --group-weight: 600;
+  --button-weight: 400;
+  --icon-stroke: 1.5;
+  --radius-control: 4px;
+  --radius-group: 4px;
+  --radius-surface: 8px;
+  --row-height: 60px;
+  --row-gap: 4px;
+  --nav-width: 260px;
+  --switch-width: 40px;
+  --switch-height: 20px;
+  --switch-thumb: 12px;
+}
+
+:root,
+:root[data-style='fluent'][data-theme='light'] {
+  --window: #f3f3f3;
+  --page: #f9f9f9;
+  --page-border: #e5e5e5;
+  --surface: #ffffff;
+  --popup: #f9f9f9;
+  --text: #1b1b1b;
+  --text-quiet: #5d5d5d;
+  --text-disabled: #9d9d9d;
+  --control: #ffffff;
+  --control-hover: #f6f6f6;
+  --control-active: #f0f0f0;
+  --control-border: #d6d6d6;
+  --control-edge: #bcbcbc;
+  --field-edge: #868686;
+  --subtle-hover: rgb(0 0 0 / 4%);
+  --subtle-selected: rgb(0 0 0 / 6%);
+  --line: #e5e5e5;
+  --accent: var(--system-accent-light, #005fb8);
+  --on-accent: var(--system-on-accent-light, #ffffff);
+  --focus: #1b1b1b;
+  --shadow: 0 8px 16px rgb(0 0 0 / 14%);
+  --good: #0f7b0f;
+  --good-surface: #dff6dd;
+  --warning: #855200;
+  --warning-surface: #fff4ce;
+  --bad: #c42b1c;
+  --bad-surface: #fde7e9;
+  --info-surface: #f4f4f4;
+}
+
+:root[data-style='fluent'][data-theme='dark'] {
+  --window: #202020;
+  --page: #272727;
+  --page-border: #1d1d1d;
+  --surface: #323232;
+  --popup: #2c2c2c;
+  --text: #ffffff;
+  --text-quiet: #c8c8c8;
+  --text-disabled: #787878;
+  --control: #373737;
+  --control-hover: #3d3d3d;
+  --control-active: #323232;
+  --control-border: #454545;
+  --control-edge: #4d4d4d;
+  --field-edge: #9a9a9a;
+  --subtle-hover: rgb(255 255 255 / 6%);
+  --subtle-selected: rgb(255 255 255 / 9%);
+  --line: #1f1f1f;
+  --accent: var(--system-accent-dark, #60cdff);
+  --on-accent: var(--system-on-accent-dark, #000000);
+  --focus: #ffffff;
+  --shadow: 0 8px 16px rgb(0 0 0 / 40%);
+  --good: #6ccb5f;
+  --good-surface: #393d1b;
+  --warning: #fce100;
+  --warning-surface: #433519;
+  --bad: #ff99a4;
+  --bad-surface: #442726;
+  --info-surface: #343434;
+}
+
+/* Mica shines through the window and faintly through the layers on it. */
+:root[data-style='fluent'][data-backdrop] {
+  --window: transparent;
+}
+:root[data-style='fluent'][data-theme='light'][data-backdrop] {
+  --page: rgb(255 255 255 / 50%);
+  --page-border: rgb(0 0 0 / 6%);
+  --surface: rgb(255 255 255 / 70%);
+  --line: rgb(0 0 0 / 6%);
+}
+:root[data-style='fluent'][data-theme='dark'][data-backdrop] {
+  --page: rgb(58 58 58 / 30%);
+  --page-border: rgb(0 0 0 / 20%);
+  --surface: rgb(255 255 255 / 5%);
+  --line: rgb(0 0 0 / 20%);
+}
+
+/* --- Breeze -------------------------------------------------------------- */
+
+:root[data-style='breeze'] {
+  --font: system-ui, 'Noto Sans', sans-serif;
+  --font-title: var(--font);
+  --font-size: 13.5px;
+  --line-height: 19px;
+  --title-size: 18px;
+  --title-line: 26px;
+  --title-weight: 400;
+  --group-weight: 700;
+  --button-weight: 400;
+  --icon-stroke: 1.25;
+  --radius-control: 5px;
+  --radius-group: 5px;
+  --radius-surface: 0px;
+  --row-height: 48px;
+  --row-gap: 0px;
+  --nav-width: 220px;
+  --switch-width: 36px;
+  --switch-height: 20px;
+  --switch-thumb: 18px;
+}
+
+:root[data-style='breeze'][data-theme='light'] {
+  --window: #ffffff;
+  --page: #eff0f1;
+  --page-border: #d3d5d6;
+  --surface: #ffffff;
+  --popup: #ffffff;
+  --text: #232629;
+  --text-quiet: #5f656b;
+  --text-disabled: #a0a4a7;
+  --control: #fcfcfc;
+  --control-hover: #fcfcfc;
+  --control-active: #e3e5e7;
+  --control-border: #bdc0c2;
+  --control-edge: #bdc0c2;
+  --field-edge: #8b9094;
+  --subtle-hover: color-mix(in srgb, var(--accent) 14%, transparent);
+  --subtle-selected: color-mix(in srgb, var(--accent) 28%, transparent);
+  --line: #dfe1e2;
+  --accent: var(--system-accent-light, #2980b9);
+  --on-accent: var(--system-on-accent-light, #ffffff);
+  --focus: var(--accent);
+  --shadow: 0 4px 14px rgb(0 0 0 / 22%);
+  --good: #1b7a43;
+  --good-surface: #d4f0df;
+  --warning: #8a4b00;
+  --warning-surface: #fde8d0;
+  --bad: #b3202e;
+  --bad-surface: #f9dadd;
+  --info-surface: #dcecf6;
+}
+
+:root[data-style='breeze'][data-theme='dark'] {
+  --window: #141618;
+  --page: #202326;
+  --page-border: #3c4043;
+  --surface: #292c30;
+  --popup: #202326;
+  --text: #fcfcfc;
+  --text-quiet: #a1a9b1;
+  --text-disabled: #6e757c;
+  --control: #292c30;
+  --control-hover: #292c30;
+  --control-active: #1b1e20;
+  --control-border: #5b6065;
+  --control-edge: #5b6065;
+  --field-edge: #80868b;
+  --subtle-hover: color-mix(in srgb, var(--accent) 20%, transparent);
+  --subtle-selected: color-mix(in srgb, var(--accent) 38%, transparent);
+  --line: #3a3e42;
+  --accent: var(--system-accent-dark, #3daee9);
+  --on-accent: var(--system-on-accent-dark, #000000);
+  --focus: var(--accent);
+  --shadow: 0 4px 14px rgb(0 0 0 / 50%);
+  --good: #5fd38d;
+  --good-surface: #1e3a2a;
+  --warning: #fdbc4b;
+  --warning-surface: #42311a;
+  --bad: #ff8a94;
+  --bad-surface: #46222a;
+  --info-surface: #1f3644;
+}
+
+/* --- Adwaita ------------------------------------------------------------- */
+
+:root[data-style='adwaita'] {
+  --font: system-ui, 'Adwaita Sans', Cantarell, sans-serif;
+  --font-title: var(--font);
+  --font-size: 14.667px;
+  --line-height: 21px;
+  --title-size: 24px;
+  --title-line: 32px;
+  --title-weight: 800;
+  --group-weight: 700;
+  --button-weight: 700;
+  --icon-stroke: 2;
+  --radius-control: 9px;
+  --radius-group: 12px;
+  --radius-surface: 0px;
+  --row-height: 56px;
+  --row-gap: 0px;
+  --nav-width: 240px;
+  --switch-width: 46px;
+  --switch-height: 26px;
+  --switch-thumb: 20px;
+}
+
+:root[data-style='adwaita'][data-theme='light'] {
+  --window: #ebebed;
+  --page: #fafafb;
+  --page-border: #dcdcde;
+  --surface: #ffffff;
+  --popup: #ffffff;
+  --text: #323237;
+  --text-quiet: #66666b;
+  --text-disabled: #a5a5a9;
+  --control: #e6e6e8;
+  --control-hover: #dfdfe1;
+  --control-active: #cfcfd2;
+  --control-border: transparent;
+  --control-edge: transparent;
+  --field-edge: #85858b;
+  --subtle-hover: rgb(0 0 6 / 6%);
+  --subtle-selected: rgb(0 0 6 / 10%);
+  --line: #e6e6e8;
+  --accent: var(--system-accent-light, #2a72cc);
+  --on-accent: var(--system-on-accent-light, #ffffff);
+  --focus: color-mix(in srgb, var(--accent) 75%, transparent);
+  --shadow: 0 2px 14px rgb(0 0 6 / 18%);
+  --good: #1a7431;
+  --good-surface: #d9f2df;
+  --warning: #7f4f00;
+  --warning-surface: #fbeccb;
+  --bad: #b8001c;
+  --bad-surface: #fadde1;
+  --info-surface: #e6e6e8;
+}
+
+:root[data-style='adwaita'][data-theme='dark'] {
+  --window: #2e2e32;
+  --page: #222226;
+  --page-border: #1a1a1d;
+  --surface: #343437;
+  --popup: #36363a;
+  --text: #ffffff;
+  --text-quiet: #b8b8bc;
+  --text-disabled: #77777c;
+  --control: #424246;
+  --control-hover: #4a4a4e;
+  --control-active: #5c5c60;
+  --control-border: transparent;
+  --control-edge: transparent;
+  --field-edge: #8e8e93;
+  --subtle-hover: rgb(255 255 255 / 7%);
+  --subtle-selected: rgb(255 255 255 / 12%);
+  --line: #28282b;
+  --accent: var(--system-accent-dark, #3584e4);
+  --on-accent: var(--system-on-accent-dark, #ffffff);
+  --focus: color-mix(in srgb, var(--accent) 80%, white);
+  --shadow: 0 2px 14px rgb(0 0 6 / 50%);
+  --good: #78e9ab;
+  --good-surface: #21402f;
+  --warning: #ffc252;
+  --warning-surface: #453719;
+  --bad: #ff938c;
+  --bad-surface: #4b2529;
+  --info-surface: #38383c;
+}

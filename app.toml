@@ -1,0 +1,143 @@
+# The whole identity of the program lives here. Paths start from this folder.
+# Everything in `desktop/` reads this file and stays the same for every product.
+
+# Desktop functions compiled into the program. Leave out what you do not use:
+# it then takes no space and no memory. The full list is in README.md.
+features = [
+  "tray",
+  "autostart",
+  "global-shortcut",
+  "notification",
+  "updater",
+  "dialog",
+  "fs",
+  "process",
+  "os",
+  "files",
+  "drag-out",
+]
+
+[app]
+# Used for the data folder, the installer, notifications, and the single running copy.
+# Do not change it after the first release: installed copies would not update.
+id = "com.example.desktop-template"
+name = "Desktop Template"
+version = "0.1.0"
+publisher = "Example"
+description = "Desktop shell for any frontend and any backend"
+# One of https://v2.tauri.app/reference/config/#bundleconfig, for the Linux menu.
+category = "Utility"
+icons = "desktop/icons"
+
+[window]
+size = [1080, 720]
+min_size = [480, 420]
+# auto: Fluent on Windows, Breeze on KDE, Adwaita on other Linux desktops.
+# Or always one of: fluent, breeze, adwaita.
+style = "auto"
+# Windows 11 only: mica, acrylic, tabbed, or none. Others get a solid color.
+material = "mica"
+# Shows or hides the window from anywhere. An empty string turns it off.
+shortcut = "Ctrl+Alt+D"
+# What closing the window does until the user changes it in the settings.
+close_to_tray = false
+# keep:    the page goes on working in the tray
+# suspend: Windows pauses the page, which frees the processor and a little memory
+# unload:  the page is closed and opens again from the tray, only the program
+#          itself with about 5 MB stays
+in_tray = "unload"
+# files: files dropped on the window come with their paths, see `onFiles`
+# page:  the page handles dragging itself, as in a browser, without paths
+drop = "files"
+
+# Own commands in the menus of the tray icon and of the icon in the taskbar or
+# dock. The page gets the id in `desktop.onAction`.
+# [[actions]]
+# id = "new-note"
+# title = { en = "New note", ru = "Новая заметка" }
+# in = ["tray", "icon"]
+
+# More windows. Each is created when `openWindow("about")` is called.
+[window.extra.about]
+path = "index.html#/about"
+size = [420, 380]
+
+[frontend]
+# static:  a folder with ready files, from any framework
+# backend: the backend draws the pages itself (Django, Next.js, Rails)
+mode = "static"
+dist = "frontend/dist"
+dev_url = "http://localhost:5173"
+dev = { dir = "frontend", run = "npm run dev" }
+build = { dir = "frontend", run = "npm run build" }
+
+[backend]
+# process: the app starts and stops the backend itself
+# remote:  the app connects to `url`
+# none:    no backend
+mode = "none"
+url = ""
+health = "/health"
+# Server-Sent Events. `notification` events are shown by the system even while
+# the page sleeps. An empty string turns this off.
+events = ""
+# Optional POST address for a clean stop. Without it the process is ended at once.
+shutdown = ""
+# Optional POST address for buttons and replies in notifications. Without it the
+# window opens and the page gets them.
+actions = ""
+start_timeout_seconds = 60
+
+# `npm run dev`. Placeholders: {host}, {port}, {data}.
+# [backend.dev]
+# dir = "backend"
+# program = "uv"
+# args = ["run", "uvicorn", "main:app", "--host", "{host}", "--port", "{port}"]
+
+# `npm run build`. The folder `bundle` goes into the installer, and `program`
+# starts from it. On Windows `.exe` is added to the name.
+# [backend.release]
+# bundle = "backend/dist/backend"
+# program = "backend"
+# args = []
+
+# More processes beside the main one, for example a queue. They start when the
+# main one is ready and get the same variables. Without `release.bundle` the
+# program is taken from the folder of the main one.
+# [backend.workers.jobs]
+# dev = { dir = "backend", program = "uv", args = ["run", "python", "jobs.py"] }
+# release = { program = "jobs" }
+
+[updates]
+# Address of latest.json, for example
+# "https://github.com/name/repository/releases/latest/download/latest.json".
+# Empty strings turn updates off.
+endpoint = ""
+# The same for test versions. When it is set, the settings offer the channel
+# "Beta". With .github/workflows/channels.yml it is
+# "https://github.com/name/repository/releases/download/beta/latest.json".
+beta_endpoint = ""
+# The public key printed by `npm run tauri signer generate`.
+pubkey = ""
+
+[integration]
+# Links such as my-app://… Needs the feature "deep-link".
+url_schemes = []
+# "Open with" for files: [{ ext = ["txt"], name = "Text", mime = "text/plain" }]
+file_associations = []
+
+[security]
+# Other addresses the page may connect to or load pictures from.
+connect = []
+images = []
+# Folders that `desktop.fileUrl` may read, for example "$APPDATA/media/**".
+# Files the user has chosen, dropped, or opened are added by themselves.
+files = []
+# More Tauri permissions for the main window, for example a scope for `http`.
+permissions = []
+
+# `npm run size` fails above these limits, and so does CI. A larger number is
+# fine, it only has to be a decision. Raise the installer for a bundled backend.
+[limits]
+installer_mb = 6
+page_script_kb = 120

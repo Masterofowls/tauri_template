@@ -1,0 +1,14 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "every-window",
+  "description": "What desktop/inject/native.js needs in every window",
+  "windows": ["*"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:app:allow-version",
+    "allow-desktop-state",
+    "allow-show-edit-menu",
+    "allow-open-external"
+  ]
+}

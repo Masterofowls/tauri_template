@@ -1,0 +1,27 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "The main window. scripts/config.mjs adds the permissions of the enabled features",
+  "windows": ["main"],
+  "permissions": [
+    "core:window:allow-set-title",
+    "core:window:allow-request-user-attention",
+    "store:default",
+    "log:default",
+    "allow-backend-connection",
+    "allow-restart-backend",
+    "allow-open-log-folder",
+    "allow-save-settings",
+    "allow-set-autostart",
+    "allow-open-window",
+    "allow-take-opened",
+    "allow-notify",
+    "allow-take-actions",
+    "allow-set-badge",
+    "allow-set-progress",
+    "allow-show-menu",
+    "allow-drag-files",
+    "allow-check-update",
+    "allow-install-update"
+  ]
+}

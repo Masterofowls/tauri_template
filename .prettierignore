@@ -1,0 +1,5 @@
+dist/
+coverage/
+desktop/target/
+desktop/gen/
+package-lock.json

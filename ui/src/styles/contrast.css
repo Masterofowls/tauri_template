@@ -1,0 +1,84 @@
+/* Contrast themes of Windows. The system replaces the colors of text, borders,
+   and backgrounds itself. What was drawn only with a background would then
+   disappear, so it is drawn here with the colors of the theme. */
+@media (forced-colors: active) {
+  /* Without the material behind it: a picture under the text is not contrast. */
+  body {
+    background: Canvas;
+  }
+
+  :focus-visible,
+  .nd-field:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+
+  .nd-button[data-kind='primary'],
+  .nd-nav-item[aria-current='page'],
+  .nd-select option:checked {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .nd-button[data-kind='primary']:is(:hover, :active) {
+    background: HighlightText;
+    color: Highlight;
+  }
+  .nd-button[data-kind='plain'] {
+    border-color: ButtonBorder;
+  }
+  .nd-button:hover:not(:disabled, [data-kind='primary']),
+  .nd-nav-item:hover:not([aria-current='page']),
+  .nd-select:hover {
+    border-color: Highlight;
+  }
+  :is(.nd-button, .nd-select, .nd-field):disabled {
+    border-color: GrayText;
+    background: ButtonFace;
+    color: GrayText;
+  }
+
+  .nd-switch,
+  .nd-progress,
+  .nd-spinner {
+    forced-color-adjust: none;
+  }
+  .nd-switch {
+    border-color: ButtonBorder;
+    background: ButtonFace;
+  }
+  .nd-switch::after {
+    background: ButtonText;
+  }
+  .nd-switch:checked {
+    border-color: Highlight;
+    background: Highlight;
+  }
+  .nd-switch:checked::after {
+    background: HighlightText;
+  }
+  .nd-switch:disabled {
+    border-color: GrayText;
+    opacity: 1;
+  }
+  .nd-progress {
+    height: 6px;
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+  .nd-progress::-webkit-progress-value {
+    background: Highlight;
+  }
+  .nd-spinner {
+    border-block-start-color: Highlight;
+    border-inline-end-color: Highlight;
+  }
+
+  .nd-message .nd-icon {
+    color: CanvasText;
+  }
+  .nd-dialog {
+    border: 2px solid CanvasText;
+  }
+}
